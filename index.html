@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camelia Pham — Client Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #faf8f4;
+    --off-white: #f5f2ec;
+    --text: #1a1814;
+    --text-muted: #8c8880;
+    --text-light: #b8b4ae;
+    --accent: #c8a882;
+    --border: rgba(26, 24, 20, 0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: rgba(250, 248, 244, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: color 0.2s;
+    font-weight: 400;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--text);
+  }
+
+  .nav-links a.active {
+    border-bottom: 0.5px solid var(--text);
+    padding-bottom: 1px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 9rem 3rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--text);
+    max-width: 560px;
+    font-style: italic;
+  }
+
+  .hero-divider {
+    width: 48px;
+    height: 0.5px;
+    background: var(--accent);
+    margin: 2rem 0;
+  }
+
+  /* FILTER */
+  .filter-bar {
+    padding: 0 3rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+    border: 0.5px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .filter-btn:hover { color: var(--text); border-color: rgba(26,24,20,0.25); }
+  .filter-btn.active { background: var(--text); color: var(--cream); border-color: var(--text); }
+
+  /* GALLERY */
+  .gallery-wrap {
+    padding: 0 3rem 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .masonry {
+    columns: 3;
+    column-gap: 20px;
+  }
+
+  @media (max-width: 900px) { .masonry { columns: 2; } }
+  @media (max-width: 560px) { .masonry { columns: 1; } }
+
+  .card {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    background: var(--off-white);
+  }
+
+  .card-img {
+    width: 100%;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .card:hover .card-img { transform: scale(1.03); }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,24,20,0.72) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+
+  .card:hover .card-overlay { opacity: 1; }
+
+  .card-info { color: #fff; }
+
+  .card-client {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  /* SVG artworks */
+  .art-svg {
+    width: 100%;
+    display: block;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .footer-brand span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-style: normal;
+    margin-top: 0.3rem;
+    font-weight: 400;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  .footer-copy {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+    margin-top: 1.5rem;
+    width: 100%;
+    text-align: right;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,24,20,0.9);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: 820px;
+    width: 100%;
+  }
+
+  .lightbox-img {
+    width: 100%;
+    border-radius: 4px;
+    display: block;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.65);
+    font-size: 1.5rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+    text-transform: lowercase;
+    letter-spacing: 0.12em;
+  }
+
+  .lightbox-close:hover { color: #fff; }
+
+  .lightbox-caption {
+    margin-top: 1rem;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .lightbox-caption .lc-client {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .lightbox-caption .lc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.9);
+    margin-top: 0.25rem;
+  }
+
+  .lightbox-caption .lc-desc {
+    font-size: 0.78rem;
+    line-height: 1.7;
+    margin-top: 0.5rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* Entrance anim */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    animation: fadeUp 0.55s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.12s; }
+  .card:nth-child(3) { animation-delay: 0.19s; }
+  .card:nth-child(4) { animation-delay: 0.26s; }
+  .card:nth-child(5) { animation-delay: 0.33s; }
+  .card:nth-child(6) { animation-delay: 0.4s; }
+  .card:nth-child(7) { animation-delay: 0.47s; }
+  .card:nth-child(8) { animation-delay: 0.54s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Camelia Pham</a>
+  <ul class="nav-links">
+    <li><a href="#">personal</a></li>
+    <li><a href="#" class="active">commission</a></li>
+    <li><a href="#">about</a></li>
+    <li><a href="#">contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <p class="hero-label">client work</p>
+  <h1>here are some projects I have lent my passion to</h1>
+  <div class="hero-divider"></div>
+</section>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">all</button>
+  <button class="filter-btn" data-filter="editorial">editorial</button>
+  <button class="filter-btn" data-filter="packaging">packaging</button>
+  <button class="filter-btn" data-filter="character">character design</button>
+  <button class="filter-btn" data-filter="poster">poster</button>
+</div>
+
+<div class="gallery-wrap">
+  <div class="masonry" id="gallery">
+
+    <!-- Riot Games -->
+    <div class="card" data-category="character" data-client="Riot Games" data-title="Lunar New Year Celebration" data-desc="A celebratory illustration for Riot Games' Lunar New Year event, featuring intricate traditional motifs and vibrant festive compositions.">
+      <svg class="art-svg" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="520" fill="#1a0a1e"/>
+        <circle cx="200" cy="200" r="140" fill="none" stroke="#e8c87a" stroke-width="0.5" opacity="0.4"/>
+        <circle cx="200" cy="200" r="110" fill="none" stroke="#e8c87a" stroke-width="0.5" opacity="0.25"/>
+        <circle cx="200" cy="200" r="160" fill="none" stroke="#c8548a" stroke-width="0.5" opacity="0.2"/>
+        <!-- lanterns -->
+        <ellipse cx="120" cy="130" rx="18" ry="24" fill="#d4435e"/>
+        <rect x="117" y="106" width="6" height="8" fill="#e8c87a"/>
+        <rect x="115" y="154" width="10" height="3" fill="#e8c87a"/>
+        <line x1="120" y1="157" x2="120" y2="172" stroke="#e8c87a" stroke-width="1"/>
+        <ellipse cx="280" cy="140" rx="18" ry="24" fill="#c8548a"/>
+        <rect x="277" y="116" width="6" height="8" fill="#e8c87a"/>
+        <rect x="275" y="164" width="10" height="3" fill="#e8c87a"/>
+        <line x1="280" y1="167" x2="280" y2="182" stroke="#e8c87a" stroke-width="1"/>
+        <!-- central figure silhouette -->
+        <ellipse cx="200" cy="170" rx="32" ry="32" fill="#2d1240"/>
+        <path d="M168 210 Q200 195 232 210 L240 310 Q200 325 160 310 Z" fill="#2d1240"/>
+        <!-- hair/headdress -->
+        <path d="M168 170 Q180 130 200 125 Q220 130 232 170" fill="#4a1a6e"/>
+        <circle cx="200" cy="122" r="6" fill="#e8c87a"/>
+        <circle cx="186" cy="128" r="4" fill="#c8548a"/>
+        <circle cx="214" cy="128" r="4" fill="#c8548a"/>
+        <!-- face -->
+        <ellipse cx="200" cy="172" rx="24" ry="26" fill="#d4a882"/>
+        <ellipse cx="192" cy="168" rx="3" ry="4" fill="#2d1240"/>
+        <ellipse cx="208" cy="168" rx="3" ry="4" fill="#2d1240"/>
+        <path d="M194 180 Q200 185 206 180" fill="none" stroke="#c8548a" stroke-width="1.5"/>
+        <!-- robe patterns -->
+        <path d="M168 215 Q155 260 160 310" fill="none" stroke="#e8c87a" stroke-width="0.5" opacity="0.7"/>
+        <path d="M232 215 Q245 260 240 310" fill="none" stroke="#e8c87a" stroke-width="0.5" opacity="0.7"/>
+        <!-- flowers -->
+        <circle cx="155" cy="280" r="8" fill="#c8548a" opacity="0.7"/>
+        <circle cx="155" cy="280" r="4" fill="#e8c87a"/>
+        <circle cx="245" cy="295" r="8" fill="#d4435e" opacity="0.7"/>
+        <circle cx="245" cy="295" r="4" fill="#e8c87a"/>
+        <!-- ground -->
+        <rect x="0" y="450" width="400" height="70" fill="#0d0614"/>
+        <!-- text area -->
+        <text x="200" y="480" font-family="serif" font-size="11" fill="#e8c87a" text-anchor="middle" letter-spacing="3" opacity="0.7">RIOT GAMES</text>
+        <text x="200" y="498" font-family="serif" font-size="8" fill="rgba(255,255,255,0.3)" text-anchor="middle" letter-spacing="2">LUNAR NEW YEAR</text>
+        <!-- sparkles -->
+        <circle cx="80" cy="90" r="1.5" fill="#e8c87a" opacity="0.8"/>
+        <circle cx="320" cy="80" r="1.5" fill="#e8c87a" opacity="0.6"/>
+        <circle cx="60" cy="350" r="1" fill="#c8548a" opacity="0.7"/>
+        <circle cx="340" cy="330" r="1.5" fill="#e8c87a" opacity="0.5"/>
+        <circle cx="150" cy="420" r="1" fill="#e8c87a" opacity="0.6"/>
+        <circle cx="260" cy="410" r="1.5" fill="#c8548a" opacity="0.8"/>
+      </svg>
+      <div class="card-overlay">
+        <div class="card-info">
+          <div class="card-client">Riot Games</div>
+          <div class="card-title">Lunar New Year Celebration</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google -->
+    <div class="card" data-category="editorial" data-client="Google" data-title="Illustration Series" data-desc="A commissioned illustration series for Google, blending contemporary digital aesthetics with warm hand-crafted illustration qualities.">
+      <svg class="art-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="400" fill="#f0ede6"/>
+        <!-- geometric composition -->
+        <circle cx="200" cy="200" r="130" fill="#e8d5b0" opacity="0.5"/>
+        <circle cx="200" cy="200" r="95" fill="#f7ede0" opacity="0.7"/>
+        <!-- abstract figure -->
+        <ellipse cx="200" cy="165" rx="38" ry="38" fill="#e87b5a"/>
+        <path d="M162 210 Q180 200 200 198 Q220 200 238 210 L242 330 Q200 345 158 330 Z" fill="#4a8fa8"/>
+        <!-- face features -->
+        <ellipse cx="188" cy="160" rx="5" ry="6" fill="white"/>
+        <ellipse cx="212" cy="160" rx="5" ry="6" fill="white"/>
+        <ellipse cx="188" cy="161" rx="3" ry="4" fill="#2a2420"/>
+        <ellipse cx="212" cy="161" rx="3" ry="4" fill="#2a2420"/>
+        <path d="M191 175 Q200 181 209 175" fill="none" stroke="#d4555a" stroke-width="2"/>
+        <!-- hair -->
+        <path d="M162 165 Q162 130 200 125 Q238 130 238 165 L238 168 Q220 148 200 148 Q180 148 162 168 Z" fill="#2a1e14"/>
+        <!-- plants -->
+        <path d="M120 360 Q115 310 130 280 Q140 260 120 240" fill="none" stroke="#4a7a5a" stroke-width="3"/>
+        <ellipse cx="110" cy="242" rx="18" ry="12" fill="#5a9a6a" transform="rotate(-30 110 242)"/>
+        <ellipse cx="128" cy="262" rx="15" ry="10" fill="#4a8a5a" transform="rotate(20 128 262)"/>
+        <path d="M290 360 Q295 310 280 280 Q270 260 285 240" fill="none" stroke="#4a7a5a" stroke-width="3"/>
+        <ellipse cx="295" cy="242" rx="18" ry="12" fill="#5a9a6a" transform="rotate(30 295 242)"/>
+        <ellipse cx="278" cy="262" rx="15" ry="10" fill="#4a8a5a" transform="rotate(-20 278 262)"/>
+        <!-- decorative circles -->
+        <circle cx="90" cy="100" r="20" fill="#e8c87a" opacity="0.5"/>
+        <circle cx="310" cy="90" r="14" fill="#c8548a" opacity="0.4"/>
+        <circle cx="340" cy="320" r="22" fill="#e87b5a" opacity="0.3"/>
+        <circle cx="70" cy="310" r="16" fill="#4a8fa8" opacity="0.3"/>
+        <!-- ground strip -->
+        <rect x="0" y="355" width="400" height="45" fill="#c8b89a" opacity="0.4"/>
+        <text x="200" y="385" font-family="serif" font-size="10" fill="#6b5a4a" text-anchor="middle" letter-spacing="4">GOOGLE</text>
+      </svg>
+      <div class="card-overlay">
+        <div class="card-info">
+          <div class="card-client">Google</div>
+          <div class="card-title">Illustration Series</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Star Wars / Andor -->
+    <div class="card" data-category="poster" data-client="Lucasfilm / Star Wars" data-title="Andor — Official Poster" data-desc="Poster artwork for Andor, the Star Wars series on Disney+. A cinematic composition exploring rebellion and identity.">
+      <svg class="art-svg" viewBox="0 0 400 580" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="580" fill="#0a0e18"/>
+        <!-- stars -->
+        <circle cx="50" cy="40" r="0.8" fill="white" opacity="0.7"/>
+        <circle cx="120" cy="20" r="1" fill="white" opacity="0.5"/>
+        <circle cx="200" cy="10" r="0.8" fill="white" opacity="0.8"/>
+        <circle cx="310" cy="35" r="0.7" fill="white" opacity="0.6"/>
+        <circle cx="370" cy="15" r="1" fill="white" opacity="0.4"/>
+        <circle cx="80" cy="70" r="0.6" fill="white" opacity="0.6"/>
+        <circle cx="340" cy="60" r="0.8" fill="white" opacity="0.7"/>
+        <circle cx="30" cy="120" r="0.7" fill="white" opacity="0.5"/>
+        <circle cx="380" cy="100" r="0.6" fill="white" opacity="0.8"/>
+        <circle cx="260" cy="50" r="0.8" fill="white" opacity="0.6"/>
+        <!-- planet glow -->
+        <circle cx="200" cy="-50" r="180" fill="none" stroke="#2a4a8a" stroke-width="0.5" opacity="0.5"/>
+        <circle cx="200" cy="-50" r="160" fill="none" stroke="#1a3a7a" stroke-width="1" opacity="0.3"/>
+        <!-- horizon glow -->
+        <ellipse cx="200" cy="400" rx="250" ry="60" fill="#1a3060" opacity="0.5"/>
+        <ellipse cx="200" cy="420" rx="200" ry="40" fill="#0e1e4a" opacity="0.6"/>
+        <!-- figure silhouette -->
+        <ellipse cx="200" cy="240" rx="40" ry="40" fill="#0e1520"/>
+        <path d="M160 285 Q175 275 200 272 Q225 275 240 285 L248 430 Q200 445 152 430 Z" fill="#0e1520"/>
+        <!-- face hint -->
+        <ellipse cx="200" cy="242" rx="30" ry="32" fill="#1a2a3a"/>
+        <ellipse cx="190" cy="237" rx="4" ry="5" fill="#3a6a9a" opacity="0.8"/>
+        <ellipse cx="210" cy="237" rx="4" ry="5" fill="#3a6a9a" opacity="0.8"/>
+        <!-- hair -->
+        <path d="M170 242 Q172 215 200 210 Q228 215 230 242" fill="#0a0e18"/>
+        <!-- empire symbol subtle -->
+        <circle cx="200" cy="140" r="30" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <circle cx="200" cy="140" r="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <line x1="200" y1="110" x2="200" y2="170" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <line x1="170" y1="140" x2="230" y2="140" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <!-- ground -->
+        <rect x="0" y="480" width="400" height="100" fill="#060a12"/>
+        <rect x="0" y="478" width="400" height="3" fill="#1a3060" opacity="0.5"/>
+        <!-- text -->
+        <text x="200" y="520" font-family="serif" font-size="28" fill="white" text-anchor="middle" letter-spacing="10" font-weight="bold">ANDOR</text>
+        <text x="200" y="540" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.4)" text-anchor="middle" letter-spacing="4">A STAR WARS STORY</text>
+        <text x="200" y="556" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.25)" text-anchor="middle" letter-spacing="3">LUCASFILM</text>
+      </svg>
+      <div class="card-overlay">
+        <div class="card-info">
+          <div class="card-client">Lucasfilm / Star Wars</div>
+          <div class="card-title">Andor — Official Poster</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Penguin / Little Prince -->
+    <div class="card" data-category="editorial" data-client="Penguin Books" data-title="The Little Prince — Cover Reimagined" data-desc="A reimagined cover for Antoine de Saint-Exupéry's The Little Prince, part of Puffin's collectible cover series.">
+      <svg class="art-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="500" fill="#1a3a6e"/>
+        <!-- sky gradient layers -->
+        <rect x="0" y="0" width="400" height="250" fill="#0e2255"/>
+        <rect x="0" y="200" width="400" height="180" fill="#1a4e8a" opacity="0.6"/>
+        <!-- stars scattered -->
+        <circle cx="40" cy="30" r="1.2" fill="#f0e8d0"/>
+        <circle cx="80" cy="60" r="0.8" fill="#f0e8d0" opacity="0.6"/>
+        <circle cx="150" cy="20" r="1" fill="#f0e8d0"/>
+        <circle cx="220" cy="45" r="0.8" fill="#f0e8d0" opacity="0.8"/>
+        <circle cx="290" cy="25" r="1.2" fill="#f0e8d0"/>
+        <circle cx="350" cy="50" r="0.8" fill="#f0e8d0" opacity="0.7"/>
+        <circle cx="360" cy="90" r="1" fill="#f0e8d0" opacity="0.5"/>
+        <circle cx="30" cy="100" r="0.8" fill="#f0e8d0" opacity="0.7"/>
+        <circle cx="120" cy="80" r="1" fill="#f0e8d0" opacity="0.6"/>
+        <circle cx="260" cy="75" r="0.8" fill="#f0e8d0"/>
+        <!-- planet -->
+        <circle cx="200" cy="300" r="130" fill="#d4a855"/>
+        <circle cx="200" cy="300" r="130" fill="url(#pg)" opacity="0.3"/>
+        <defs>
+          <radialGradient id="pg" cx="35%" cy="35%">
+            <stop offset="0%" stop-color="#f0d880"/>
+            <stop offset="100%" stop-color="#8a5a20"/>
+          </radialGradient>
+        </defs>
+        <!-- planet surface texture lines -->
+        <path d="M80 280 Q200 270 320 285" fill="none" stroke="#b89040" stroke-width="0.5" opacity="0.5"/>
+        <path d="M90 310 Q200 300 310 315" fill="none" stroke="#b89040" stroke-width="0.5" opacity="0.4"/>
+        <!-- baobab tree -->
+        <rect x="148" y="195" width="8" height="80" fill="#3a2510"/>
+        <ellipse cx="152" cy="195" rx="30" ry="25" fill="#2a4a2a"/>
+        <ellipse cx="138" cy="205" rx="18" ry="14" fill="#2a4a2a"/>
+        <ellipse cx="166" cy="205" rx="18" ry="14" fill="#2a4a2a"/>
+        <!-- rose -->
+        <rect x="240" y="210" width="4" height="65" fill="#2a5a2a"/>
+        <circle cx="242" cy="208" r="12" fill="#d4435e"/>
+        <ellipse cx="236" cy="212" rx="8" ry="5" fill="#e8687a" opacity="0.7"/>
+        <ellipse cx="248" cy="212" rx="8" ry="5" fill="#c83050" opacity="0.7"/>
+        <!-- little prince figure -->
+        <ellipse cx="200" cy="170" rx="14" ry="14" fill="#f0d0a0"/>
+        <!-- scarf/hair -->
+        <path d="M186 170 Q188 150 200 148 Q212 150 214 170" fill="#f0d858"/>
+        <!-- body -->
+        <rect x="189" y="183" width="22" height="30" rx="3" fill="#4a8a4a"/>
+        <!-- scarf tail -->
+        <path d="M208 185 Q220 195 215 210" fill="none" stroke="#f0d858" stroke-width="3"/>
+        <!-- legs -->
+        <rect x="191" y="210" width="8" height="22" fill="#2a4a8a"/>
+        <rect x="203" y="210" width="8" height="22" fill="#2a4a8a"/>
+        <!-- eyes -->
+        <circle cx="195" cy="170" r="2" fill="#2a1a0a"/>
+        <circle cx="205" cy="170" r="2" fill="#2a1a0a"/>
+        <path d="M196 176 Q200 179 204 176" fill="none" stroke="#c87060" stroke-width="1"/>
+        <!-- text area top -->
+        <rect x="0" y="0" width="400" height="45" fill="rgba(0,0,0,0.3)"/>
+        <text x="200" y="18" font-family="serif" font-size="8" fill="rgba(255,255,255,0.6)" text-anchor="middle" letter-spacing="5">PUFFIN BOOKS</text>
+        <text x="200" y="34" font-family="serif" font-size="8" fill="rgba(255,255,255,0.4)" text-anchor="middle" letter-spacing="3">CLASSICS COLLECTION</text>
+        <!-- title bottom -->
+        <rect x="0" y="432" width="400" height="68" fill="rgba(10,20,50,0.7)"/>
+        <text x="200" y="458" font-family="serif" font-size="18" fill="#f0e8d0" text-anchor="middle" letter-spacing="2" font-style="italic">The Little Prince</text>
+        <text x="200" y="477" font-family="serif" font-size="8" fill="rgba(240,232,208,0.5)" text-anchor="middle" letter-spacing="3">ANTOINE DE SAINT-EXUPÉRY</text>
+        <text x="200" y="493" font-family="serif" font-size="7" fill="rgba(240,232,208,0.3)" text-anchor="middle" letter-spacing="2">CAMELIA PHAM EDITION</text>
+      </svg>
+      <div class="card-overlay">
+        <div class="card-info">
+          <div class="card-client">Penguin Books</div>
+          <div class="card-title">The Little Prince — Cover</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Moon Cake Packaging -->
+    <div class="card" data-category="packaging" data-client="Si Cuisine" data-title="Moon Cake Packaging" data-desc="Seasonal mooncake packaging design for Si Cuisine, celebrating the Mid-Autumn Festival with intricate pattern work and warm gold palette.">
+      <svg class="art-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="400" fill="#1e0e08"/>
+        <!-- box -->
+        <rect x="50" y="70" width="300" height="280" rx="4" fill="#8a3a1a"/>
+        <rect x="55" y="75" width="290" height="270" rx="3" fill="#a04a22"/>
+        <!-- border ornament -->
+        <rect x="70" y="90" width="260" height="240" rx="2" fill="none" stroke="#e8c87a" stroke-width="0.5"/>
+        <rect x="78" y="98" width="244" height="224" rx="2" fill="none" stroke="#e8c87a" stroke-width="0.3" opacity="0.5"/>
+        <!-- center circle -->
+        <circle cx="200" cy="210" r="85" fill="#7a2e14"/>
+        <circle cx="200" cy="210" r="82" fill="none" stroke="#e8c87a" stroke-width="0.5"/>
+        <!-- moon inside circle -->
+        <circle cx="200" cy="200" r="52" fill="#e8c87a" opacity="0.9"/>
+        <circle cx="220" cy="193" r="42" fill="#c8901a"/>
+        <!-- mooncake design on moon -->
+        <circle cx="200" cy="200" r="30" fill="#e8a832"/>
+        <circle cx="200" cy="200" r="28" fill="none" stroke="#c87820" stroke-width="0.5"/>
+        <!-- lotus flower -->
+        <ellipse cx="200" cy="190" rx="8" ry="13" fill="#e07a3a"/>
+        <ellipse cx="210" cy="196" rx="8" ry="13" fill="#e07a3a" transform="rotate(72 210 196)"/>
+        <ellipse cx="206" cy="210" rx="8" ry="13" fill="#e07a3a" transform="rotate(144 206 210)"/>
+        <ellipse cx="194" cy="210" rx="8" ry="13" fill="#e07a3a" transform="rotate(216 194 210)"/>
+        <ellipse cx="190" cy="196" rx="8" ry="13" fill="#e07a3a" transform="rotate(288 190 196)"/>
+        <circle cx="200" cy="200" r="7" fill="#d4c870"/>
+        <!-- corner ornaments -->
+        <path d="M80 100 Q90 100 90 110" fill="none" stroke="#e8c87a" stroke-width="1"/>
+        <path d="M320 100 Q310 100 310 110" fill="none" stroke="#e8c87a" stroke-width="1"/>
+        <path d="M80 330 Q90 330 90 320" fill="none" stroke="#e8c87a" stroke-width="1"/>
+        <path d="M320 330 Q310 330 310 320" fill="none" stroke="#e8c87a" stroke-width="1"/>
+        <!-- text top -->
+        <text x="200" y="120" font-family="serif" font-size="9" fill="#e8c87a" text-anchor="middle" letter-spacing="5">SI CUISINE</text>
+        <!-- chinese-style characters decorative -->
+        <text x="200" y="142" font-family="serif" font-size="11" fill="#e8c87a" text-anchor="middle" letter-spacing="1" opacity="0.7">中秋月餅</text>
+        <!-- bottom text -->
+        <text x="200" y="286" font-family="serif" font-size="8" fill="#e8c87a" text-anchor="middle" letter-spacing="4" opacity="0.8">MID-AUTUMN</text>
+        <text x="200" y="300" font-family="serif" font-size="8" fill="#e8c87a" text-anchor="middle" letter-spacing="3" opacity="0.6">MOON CAKE</text>
+        <!-- lid shadow -->
+        <rect x="50" y="64" width="300" height="12" rx="2" fill="#c06030" opacity="0.5"/>
+        <rect x="52" y="63" width="296" height="10" rx="2" fill="#d07040" opacity="0.7"/>
+        <!-- lid text -->
+        <text x="200" y="72" font-family="serif" font-size="6" fill="#e8c87a" text-anchor="middle" letter-spacing="4" opacity="0.8">SI CUISINE · 2024</text>
+      </svg>
+      <div class="card-overlay">
+        <div class="card-info">
+          <div class="card-client">Si Cuisine</div>
+          <div class="card-title">Moon Cake Packaging</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Board Game -->
+    <div class="card" data-category="packaging" data-client="Independent" data-title="Na Board Game — Box Cover" data-desc="Full box cover illustration for the Na Board Game, featuring dynamic character compositions and rich world-building visuals.">
+      <svg class="art-svg" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="440" fill="#1a2840"/>
+        <!-- sky -->
+        <rect x="0" y="0" width="400" height="220" fill="#0e1e38"/>
+        <!-- mountains bg -->
+        <polygon points="0,220 80,100 160,180 240,80 320,160 400,90 400,220" fill="#1a3060" opacity="0.7"/>
+        <polygon points="0,220 60,130 130,190 200,110 280,175 370,120 400,220" fill="#243870" opacity="0.5"/>
+        <!-- aurora lights -->
+        <path d="M0 60 Q100 20 200 50 Q300 80 400 40" fill="none" stroke="#3a9a7a" stroke-width="20" opacity="0.15"/>
+        <path d="M0 90 Q150 50 300 80 Q350 90 400 70" fill="none" stroke="#5a4a9a" stroke-width="15" opacity="0.12"/>
+        <!-- moon -->
+        <circle cx="320" cy="60" r="35" fill="#e8d880" opacity="0.9"/>
+        <circle cx="332" cy="53" r="28" fill="#c8b840"/>
+        <!-- 3 characters foreground -->
+        <!-- char 1 left -->
+        <ellipse cx="100" cy="265" rx="28" ry="28" fill="#e8a87a"/>
+        <path d="M72 298 Q85 290 100 288 Q115 290 128 298 L134 380 Q100 392 66 380 Z" fill="#d43050"/>
+        <path d="M72 265 Q74 238 100 233 Q126 238 128 265" fill="#1a0e0a"/>
+        <ellipse cx="91" cy="262" rx="4" ry="5" fill="#2a1a10"/>
+        <ellipse cx="109" cy="262" rx="4" ry="5" fill="#2a1a10"/>
+        <path d="M94 274 Q100 279 106 274" fill="none" stroke="#c85058" stroke-width="1.5"/>
+        <!-- weapon/staff char 1 -->
+        <line x1="55" y1="240" x2="72" y2="360" stroke="#8a6030" stroke-width="4"/>
+        <polygon points="52,235 62,238 55,250" fill="#e8c840"/>
+        <!-- char 2 center (bigger/main) -->
+        <ellipse cx="200" cy="248" rx="34" ry="34" fill="#f0c890"/>
+        <path d="M166 285 Q182 276 200 274 Q218 276 234 285 L242 390 Q200 404 158 390 Z" fill="#2a5a9a"/>
+        <path d="M166 248 Q168 215 200 210 Q232 215 234 248" fill="#1a0e08"/>
+        <!-- crown/circlet -->
+        <path d="M174 224 L182 212 L190 222 L200 208 L210 222 L218 212 L226 224" fill="none" stroke="#e8c840" stroke-width="1.5"/>
+        <circle cx="200" cy="208" r="3" fill="#e8c840"/>
+        <ellipse cx="188" cy="244" rx="5" ry="6" fill="#2a1a10"/>
+        <ellipse cx="212" cy="244" rx="5" ry="6" fill="#2a1a10"/>
+        <path d="M192 258 Q200 264 208 258" fill="none" stroke="#c85058" stroke-width="1.5"/>
+        <!-- cape -->
+        <path d="M166 290 Q145 330 150 390" fill="none" stroke="#3a7ac8" stroke-width="6" opacity="0.6"/>
+        <!-- char 3 right -->
+        <ellipse cx="305" cy="268" rx="26" ry="26" fill="#d4b890"/>
+        <path d="M279 298 Q291 291 305 289 Q319 291 331 298 L336 375 Q305 386 274 375 Z" fill="#2a7a4a"/>
+        <path d="M279 268 Q281 244 305 239 Q329 244 331 268" fill="#0a1a08"/>
+        <ellipse cx="297" cy="265" rx="4" ry="4.5" fill="#1a0e08"/>
+        <ellipse cx="313" cy="265" rx="4" ry="4.5" fill="#1a0e08"/>
+        <path d="M299 277 Q305 281 311 277" fill="none" stroke="#c85058" stroke-width="1.5"/>
+        <!-- bow char 3 -->
+        <path d="M340 245 Q355 260 340 280" fill="none" stroke="#8a6030" stroke-width="3"/>
+        <line x1="340" y1="245" x2="340" y2="280" stroke="#c89050" stroke-width="1"/>
+        <!-- foreground ground -->
+        <rect x="0" y="390" width="400" height="50" fill="#0e1628"/>
+        <path d="M0 390 Q100 380 200 388 Q300 396 400 390 L400 395 Q300 403 200 395 Q100 387 0 395 Z" fill="#162040"/>
+        <!-- title -->
+        <text x="200" y="416" font-family="serif" font-size="24" fill="white" text-anchor="middle" letter-spacing="8" font-weight="bold">NA</text>
+        <text x="200" y="432" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.35)" text-anchor="middle" letter-spacing="5">BOARD GAME</text>
+      </svg>
+      <div class="card-overlay">
+        <div class="card-info">
+          <div class="card-client">Independent</div>
+          <div class="card-title">Na Board Game — Box Cover</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Society6 Horoscope Cancer -->
+    <div class="card" data-category="editorial" data-client="Society 6" data-title="Horoscope Series — Cancer" data-desc="Part of an illustrated horoscope series for Society 6 art prints, exploring the twelve signs through delicate portraiture and symbolic imagery.">
+      <svg class="art-svg" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="460" fill="#e8f0f8"/>
+        <!-- soft watercolor wash -->
+        <ellipse cx="200" cy="200" rx="180" ry="170" fill="#c8ddf0" opacity="0.35"/>
+        <ellipse cx="200" cy="220" rx="130" ry="130" fill="#b8d0e8" opacity="0.25"/>
+        <!-- moon phases top -->
+        <circle cx="100" cy="55" r="14" fill="#c8d8ea"/>
+        <circle cx="107" cy="55" r="13" fill="#e8f0f8"/>
+        <circle cx="165" cy="48" r="16" fill="#d0ddf0"/>
+        <circle cx="200" cy="45" r="18" fill="#d8e5f5"/>
+        <circle cx="235" cy="48" r="16" fill="#d0ddf0"/>
+        <circle cx="175" cy="55" r="13" fill="#e8f0f8"/>
+        <circle cx="300" cy="55" r="14" fill="#c8d8ea"/>
+        <circle cx="293" cy="55" r="13" fill="#e8f0f8"/>
+        <!-- portrait -->
+        <ellipse cx="200" cy="210" rx="55" ry="55" fill="#f0d8c0"/>
+        <!-- hair flowing -->
+        <path d="M145 210 Q148 155 200 148 Q252 155 255 210 L260 280 Q240 310 200 315 Q160 310 140 280 Z" fill="#2a1a10"/>
+        <path d="M140 240 Q125 260 130 290 Q140 310 155 295" fill="#2a1a10"/>
+        <path d="M260 240 Q275 260 270 290 Q260 310 245 295" fill="#2a1a10"/>
+        <!-- hair waves -->
+        <path d="M148 255 Q135 265 138 280" fill="none" stroke="#3a2a18" stroke-width="2" opacity="0.5"/>
+        <path d="M252 255 Q265 265 262 280" fill="none" stroke="#3a2a18" stroke-width="2" opacity="0.5"/>
+        <!-- face -->
+        <ellipse cx="200" cy="210" rx="46" ry="50" fill="#f0d8c0"/>
+        <!-- blush -->
+        <ellipse cx="178" cy="220" rx="14" ry="8" fill="#f0a080" opacity="0.3"/>
+        <ellipse cx="222" cy="220" rx="14" ry="8" fill="#f0a080" opacity="0.3"/>
+        <!-- eyes -->
+        <path d="M184 205 Q191 199 198 205" fill="none" stroke="#2a1a10" stroke-width="1.5"/>
+        <path d="M202 205 Q209 199 216 205" fill="none" stroke="#2a1a10" stroke-width="1.5"/>
+        <ellipse cx="191" cy="207" rx="4" ry="5" fill="#2a1a10"/>
+        <ellipse cx="209" cy="207" rx="4" ry="5" fill="#2a1a10"/>
+        <circle cx="193" cy="205" r="1.5" fill="white"/>
+        <circle cx="211" cy="205" r="1.5" fill="white"/>
+        <!-- eyebrows -->
+        <path d="M183 199 Q191 195 198 198" fill="none" stroke="#2a1a10" stroke-width="1.2"/>
+        <path d="M202 198 Q209 195 217 199" fill="none" stroke="#2a1a10" stroke-width="1.2"/>
+        <!-- nose -->
+        <path d="M199 215 Q196 222 200 224 Q204 222 201 215" fill="none" stroke="#c87a60" stroke-width="1" opacity="0.6"/>
+        <!-- lips -->
+        <path d="M191 232 Q196 228 200 230 Q204 228 209 232" fill="#d4706a"/>
+        <path d="M191 232 Q200 238 209 232" fill="#c85a55"/>
+        <!-- neck + shoulder -->
+        <rect x="188" y="258" width="24" height="35" fill="#f0d8c0"/>
+        <path d="M155 310 Q175 295 200 292 Q225 295 245 310 L248 395 Q200 408 152 395 Z" fill="#c8dae8"/>
+        <!-- tiny crab symbol -->
+        <circle cx="200" cy="342" r="10" fill="none" stroke="#6888aa" stroke-width="0.5" opacity="0.7"/>
+        <text x="200" y="347" font-family="serif" font-size="11" fill="#4a6888" text-anchor="middle" opacity="0.6">♋</text>
+        <!-- flowers in hair -->
+        <circle cx="155" cy="190" r="7" fill="#f0a0c0" opacity="0.8"/>
+        <circle cx="158" cy="190" r="4" fill="#f8d8e8"/>
+        <circle cx="248" cy="182" r="6" fill="#c8a0d8" opacity="0.7"/>
+        <circle cx="250" cy="182" r="3" fill="#e8d0f0"/>
+        <!-- label -->
+        <text x="200" y="422" font-family="serif" font-size="13" fill="#4a6888" text-anchor="middle" font-style="italic" letter-spacing="1">Cancer</text>
+        <text x="200" y="438" font-family="sans-serif" font-size="7" fill="#8aA0b8" text-anchor="middle" letter-spacing="4">HOROSCOPE SERIES</text>
+        <text x="200" y="452" font-family="sans-serif" font-size="7" fill="#aabac8" text-anchor="middle" letter-spacing="3">SOCIETY 6</text>
+      </svg>
+      <div class="card-overlay">
+        <div class="card-info">
+          <div class="card-client">Society 6</div>
+          <div class="card-title">Horoscope Series — Cancer</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Society6 Taurus -->
+    <div class="card" data-category="editorial" data-client="Society 6" data-title="Horoscope Series — Taurus" data-desc="Taurus portrait from the illustrated zodiac series — earthy, grounded tones with floral and botanical motifs.">
+      <svg class="art-svg" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="460" fill="#f0ede2"/>
+        <!-- warm earthy wash -->
+        <ellipse cx="200" cy="200" rx="180" ry="170" fill="#d8c8a0" opacity="0.3"/>
+        <!-- portrait -->
+        <!-- hair -->
+        <path d="M148 205 Q150 152 200 145 Q250 152 252 205 L258 285 Q238 315 200 318 Q162 315 142 285 Z" fill="#3a2810"/>
+        <path d="M142 230 Q125 255 130 285 Q138 310 155 295" fill="#3a2810"/>
+        <path d="M258 230 Q275 255 270 285 Q262 310 245 295" fill="#3a2810"/>
+        <!-- face -->
+        <ellipse cx="200" cy="208" rx="48" ry="52" fill="#e8c898"/>
+        <!-- blush earthy -->
+        <ellipse cx="177" cy="218" rx="14" ry="9" fill="#d48060" opacity="0.25"/>
+        <ellipse cx="223" cy="218" rx="14" ry="9" fill="#d48060" opacity="0.25"/>
+        <!-- eyes hooded -->
+        <path d="M183 204 Q191 197 199 203" fill="none" stroke="#2a1808" stroke-width="1.5"/>
+        <path d="M201 203 Q209 197 217 204" fill="none" stroke="#2a1808" stroke-width="1.5"/>
+        <ellipse cx="191" cy="206" rx="4.5" ry="5" fill="#2a1808"/>
+        <ellipse cx="209" cy="206" rx="4.5" ry="5" fill="#2a1808"/>
+        <circle cx="193" cy="204" r="1.5" fill="white"/>
+        <circle cx="211" cy="204" r="1.5" fill="white"/>
+        <path d="M182 198 Q191 193 199 197" fill="none" stroke="#2a1808" stroke-width="1.2"/>
+        <path d="M201 197 Q209 193 218 198" fill="none" stroke="#2a1808" stroke-width="1.2"/>
+        <path d="M197 214 Q194 222 200 224 Q206 222 203 214" fill="none" stroke="#b86a48" stroke-width="1" opacity="0.6"/>
+        <path d="M190 233 Q195 229 200 231 Q205 229 210 233" fill="#c86848"/>
+        <path d="M190 233 Q200 239 210 233" fill="#b85840"/>
+        <!-- neck + body -->
+        <rect x="188" y="258" width="24" height="38" fill="#e8c898"/>
+        <path d="M152 315 Q174 298 200 295 Q226 298 248 315 L252 400 Q200 414 148 400 Z" fill="#8a7050"/>
+        <!-- taurus horns subtle -->
+        <path d="M165 160 Q155 135 148 125 Q155 118 162 130" fill="none" stroke="#5a3818" stroke-width="2.5"/>
+        <path d="M235 160 Q245 135 252 125 Q245 118 238 130" fill="none" stroke="#5a3818" stroke-width="2.5"/>
+        <!-- flowers/botanical in hair -->
+        <circle cx="152" cy="188" r="8" fill="#d4904a" opacity="0.8"/>
+        <circle cx="155" cy="188" r="4" fill="#f0c878"/>
+        <circle cx="248" cy="180" r="7" fill="#8a9a60" opacity="0.7"/>
+        <circle cx="250" cy="180" r="3.5" fill="#c0c890"/>
+        <ellipse cx="245" cy="172" rx="12" ry="6" fill="#8a9a60" opacity="0.5" transform="rotate(-30 245 172)"/>
+        <ellipse cx="152" cy="179" rx="10" ry="6" fill="#6a8a50" opacity="0.5" transform="rotate(25 152 179)"/>
+        <!-- taurus symbol -->
+        <text x="200" y="347" font-family="serif" font-size="11" fill="#6a5030" text-anchor="middle" opacity="0.6">♉</text>
+        <text x="200" y="422" font-family="serif" font-size="13" fill="#6a5030" text-anchor="middle" font-style="italic" letter-spacing="1">Taurus</text>
+        <text x="200" y="438" font-family="sans-serif" font-size="7" fill="#9a8060" text-anchor="middle" letter-spacing="4">HOROSCOPE SERIES</text>
+        <text x="200" y="452" font-family="sans-serif" font-size="7" fill="#b8a080" text-anchor="middle" letter-spacing="3">SOCIETY 6</text>
+      </svg>
+      <div class="card-overlay">
+        <div class="card-info">
+          <div class="card-client">Society 6</div>
+          <div class="card-title">Horoscope Series — Taurus</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">
+    Camelia Pham
+    <span>illustration & visual storytelling</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#">facebook</a></li>
+    <li><a href="#">behance</a></li>
+    <li><a href="#">shop</a></li>
+    <li><a href="#">contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2024 Camelia Pham. All rights reserved.</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">close ✕</button>
+    <svg class="lightbox-img" id="lightbox-img" viewBox="0 0 400 400"></svg>
+    <div class="lightbox-caption">
+      <div class="lc-client" id="lb-client"></div>
+      <div class="lc-title" id="lb-title"></div>
+      <div class="lc-desc" id="lb-desc"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Filter
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.card').forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Lightbox
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+      const svg = card.querySelector('svg').cloneNode(true);
+      const lbImg = document.getElementById('lightbox-img');
+      lbImg.innerHTML = svg.innerHTML;
+      lbImg.setAttribute('viewBox', svg.getAttribute('viewBox'));
+      document.getElementById('lb-client').textContent = card.dataset.client;
+      document.getElementById('lb-title').textContent = card.dataset.title;
+      document.getElementById('lb-desc').textContent = card.dataset.desc;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>
